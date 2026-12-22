@@ -1,16 +1,244 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import { business } from '../data/business';
+
+import brideHall from '../assets/wedding3.png';
+import brideVeil from '../assets/wedding2.png';
+import brideStairs from '../assets/wedding1.png';
+import promFeathers from '../assets/prom1.png';
+import promGarden from '../assets/prom2.png';
+import pageantCrown from '../assets/pageant1.png';
+import pageantSuit from '../assets/pageant2.png';
+import pageantGown from '../assets/pageant3.png';
+import pageantTrio from '../assets/pageant4.png';
+import costumes from '../assets/halloween1.png';
+import team from '../assets/the_team.png';
+import measuring from '../assets/pexels-karola-g-8526968.jpg';
+import pinning from '../assets/pexels-cristian-rojas-8030161.jpg';
+
+const pageants = [
+	{ src: pageantCrown, alt: 'Miss Seneconian in her crown and sash, wearing a beaded one-shoulder gown', position: 'object-bottom' },
+	{ src: pageantGown, alt: 'Contestant on stage in a white patterned gown with a sheer side train', position: 'object-top' },
+	{ src: pageantTrio, alt: 'Three crowned winners in royal blue, emerald and champagne gowns', position: 'object-center' },
+	{ src: pageantSuit, alt: 'Contestant on stage in a tailored aqua pantsuit, holding a bouquet', position: 'object-[50%_30%]' },
+];
+
+const tips = [
+	{ title: 'The shoes you’ll wear', text: 'Heel height decides where a hem should fall.' },
+	{ title: 'What goes underneath', text: 'The right undergarments change how a bodice sits.' },
+	{ title: 'Your date', text: 'Tell us when the big day is so we can plan around it.' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+	title="Mary's Alterations | Wedding, prom and pageant dresses in Clemson, SC"
+	description="Dress alterations in Clemson, South Carolina. Wedding dresses, prom dresses, pageant dresses, Halloween costumes and more."
+>
+	<section class="grid lg:grid-cols-[1fr_minmax(0,46vw)] lg:items-stretch">
+		<div
+			class="flex flex-col justify-center px-5 pt-8 pb-10 sm:px-8 lg:py-16 lg:pr-12 lg:pl-[max(2rem,calc((100vw-77.5rem)/2+2rem))]"
+		>
+			<h1 class="text-[3.5rem] sm:text-7xl xl:text-[5.75rem]">“We never say no.”</h1>
+			<p class="mt-6 max-w-[34ch] text-xl leading-normal text-soft">
+				Wedding dresses, prom dresses, pageant dresses, Halloween costumes and more, altered in
+				Clemson, South Carolina.
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a href={business.phoneHref} class="btn bg-ink text-white hover:bg-ink/85">Call {business.phone}</a>
+				<a href={business.directionsHref} class="btn hover:bg-blush">Get directions</a>
+			</div>
+		</div>
+		<Photo
+			src={brideHall}
+			alt="Bride in a lace gown with a long train, smiling at her groom in a bright arched hallway"
+			sizes="(min-width: 1024px) 46vw, 100vw"
+			priority
+			class="h-[30rem] object-[50%_60%] sm:h-[44rem] sm:object-[50%_35%] lg:object-[50%_60%] lg:h-[min(46rem,calc(100svh-6rem))] lg:min-h-[34rem]"
+		/>
+	</section>
+
+	<section id="weddings" class="wrap grid gap-8 py-16 md:grid-cols-12 md:gap-10 lg:py-28">
+		<Photo
+			src={brideVeil}
+			alt="Bride outdoors in a strapless satin gown with a cathedral-length veil"
+			sizes="(min-width: 768px) 40vw, 100vw"
+			class="aspect-[4/5] object-bottom md:col-span-5 md:h-full"
+		/>
+		<div class="flex flex-col gap-8 md:col-span-7 md:justify-between md:gap-10">
+			<div class="order-first md:pt-4">
+				<h2 class="title">Wedding dresses</h2>
+				<p class="mt-4 max-w-[46ch] text-lg text-soft">
+					You found the dress. Bring it to Mary and have it fitted to you, from the neckline to the
+					end of the train.
+				</p>
+			</div>
+			<Photo
+				src={brideStairs}
+				alt="Bride on a staircase, seen from above, in a sparkling off-the-shoulder gown"
+				sizes="(min-width: 768px) 56vw, 100vw"
+				class="aspect-[4/3]"
+			/>
+		</div>
+	</section>
+
+	<section id="prom" class="wrap grid gap-8 pb-16 md:grid-cols-12 md:items-center md:gap-10 lg:pb-28">
+		<div class="md:col-span-4">
+			<h2 class="title">Prom dresses</h2>
+			<p class="mt-4 max-w-[40ch] text-lg text-soft">
+				Sequins, feathers, cutouts, a high slit. Whatever you picked, it should fit like it was made
+				for you.
+			</p>
+		</div>
+		<div class="grid grid-cols-2 gap-3 sm:gap-5 md:col-span-8">
+			<Photo
+				src={promFeathers}
+				alt="Prom dress in royal blue sequins with a feathered shoulder"
+				sizes="(min-width: 768px) 32vw, 50vw"
+				class="aspect-[5/8]"
+			/>
+			<Photo
+				src={promGarden}
+				alt="One-sleeved periwinkle prom dress with a side cutout and feather cuff"
+				sizes="(min-width: 768px) 32vw, 50vw"
+				class="aspect-[5/8]"
+			/>
+		</div>
+	</section>
+
+	<section id="pageants" class="hem bg-blush py-16 lg:py-24">
+		<div class="wrap">
+			<div class="grid gap-4 md:grid-cols-2 md:items-end md:gap-10">
+				<h2 class="title">Pageant dresses</h2>
+				<p class="max-w-[46ch] text-lg text-soft">
+					Evening gowns and stage outfits, fitted to hold up under the lights. A few of these came
+					home with a crown.
+				</p>
+			</div>
+			<div class="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+				{
+					pageants.map((photo) => (
+						<Photo
+							src={photo.src}
+							alt={photo.alt}
+							sizes="(min-width: 1024px) 24vw, 50vw"
+							class={`aspect-[3/4] ${photo.position}`}
+						/>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section id="costumes" class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-x-10 md:gap-y-6 lg:py-28">
+		<div class="md:row-span-2 md:grid md:grid-rows-subgrid md:col-span-7">
+			<Photo
+				src={costumes}
+				alt="Four people at the shop dressed as a cow, a cat, a ghost hunter and a bear"
+				sizes="(min-width: 768px) 56vw, 100vw"
+				class="aspect-[4/3]"
+			/>
+			<div class="mt-6 md:mt-0">
+				<h2 class="title">Halloween costumes</h2>
+				<p class="mt-3 max-w-[46ch] text-lg text-soft">
+					We take costumes as seriously as gowns. Well, almost.
+				</p>
+			</div>
+		</div>
+		<div class="md:row-span-2 md:grid md:grid-rows-subgrid md:col-span-5">
+			<Photo
+				src={measuring}
+				alt="Hands wrapping a tape measure around the waist of a patterned dress"
+				sizes="(min-width: 768px) 40vw, 100vw"
+				class="aspect-[4/3] md:aspect-auto md:h-0 md:min-h-full"
+			/>
+			<div class="mt-6 md:mt-0">
+				<h2 class="title">And more</h2>
+				<p class="mt-3 max-w-[40ch] text-lg text-soft">
+					Got something that isn’t on this page? Call and ask. You already know what we never say.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="shop" class="hem bg-blush py-16 lg:py-24">
+		<div class="wrap grid gap-8 md:grid-cols-2 md:items-center md:gap-16">
+			<Photo
+				src={team}
+				alt="Three women from Mary's Alterations standing together in the shop"
+				sizes="(min-width: 768px) 46vw, 100vw"
+				class="aspect-square"
+			/>
+			<div>
+				<h2 class="sr-only">Meet Mary and the team</h2>
+				<blockquote class="font-display text-4xl leading-[1.1] text-balance sm:text-5xl">
+					“I’m the best in the (local) business :)”
+				</blockquote>
+				<p class="mt-5 text-lg font-semibold">Mary</p>
+				<p class="mt-5 max-w-[42ch] text-lg text-soft">
+					She and her team work out of a sunny shop on Pendleton Road. Come by with the dress and
+					meet the people who’ll be working on it.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap grid gap-8 py-16 md:grid-cols-12 md:items-center md:gap-16 lg:py-28">
+		<div class="md:col-span-6">
+			<h2 class="title">Bring these to your fitting</h2>
+			<dl class="mt-8 divide-y divide-petal border-y border-petal">
+				{
+					tips.map((tip) => (
+						<div class="py-5">
+							<dt class="text-lg font-semibold">{tip.title}</dt>
+							<dd class="text-soft">{tip.text}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+		<Photo
+			src={pinning}
+			alt="Hands pinning the side seam of a dark garment beside a yellow tape measure"
+			sizes="(min-width: 768px) 46vw, 100vw"
+			class="aspect-[4/3] object-right md:col-span-6"
+		/>
+	</section>
+
+	<section id="visit" class="bg-ink py-16 text-white lg:py-24">
+		<div class="wrap grid gap-10 md:grid-cols-2 md:gap-16">
+			<div>
+				<h2 class="title">Call before you come by</h2>
+				<p class="mt-4 max-w-[40ch] text-lg text-white/80">
+					Tell us what you have and when you need it, and we’ll set up a time.
+				</p>
+				<a
+					href={business.phoneHref}
+					class="mt-8 inline-block font-display text-5xl leading-none whitespace-nowrap text-petal underline-offset-8 hover:underline focus-visible:outline-white lg:text-6xl"
+					>{business.phone}</a
+				>
+			</div>
+			<div class="flex flex-col gap-8 text-lg">
+				<div>
+					<h3 class="text-2xl">Find the shop</h3>
+					<address class="mt-2 text-white/80 not-italic">
+						{business.street}<br />{business.city}, {business.state} {business.zip}
+					</address>
+					<a
+						href={business.directionsHref}
+						class="btn mt-5 border-white bg-white text-ink hover:bg-petal focus-visible:outline-white"
+						>Get directions</a
+					>
+				</div>
+				<div>
+					<h3 class="text-2xl">Email</h3>
+					<a
+						href={business.emailHref}
+						class="mt-1 inline-flex min-h-11 items-center break-all text-white/80 underline underline-offset-4 hover:text-white focus-visible:outline-white"
+						>{business.email}</a
+					>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>

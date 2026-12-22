@@ -1,0 +1,35 @@
+---
+import { business } from '../data/business';
+
+const links = [
+	{ href: '#weddings', label: 'Weddings' },
+	{ href: '#prom', label: 'Prom' },
+	{ href: '#pageants', label: 'Pageants' },
+	{ href: '#costumes', label: 'Costumes' },
+	{ href: '#visit', label: 'Visit' },
+];
+---
+
+<header class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
+	<a href="/" class="font-display text-[1.625rem] leading-none sm:text-3xl">{business.name}</a>
+	<nav aria-label="Main" class="order-last w-full lg:order-none lg:ml-auto lg:w-auto">
+		<ul class="-mx-1.5 flex justify-between sm:justify-start sm:gap-5">
+			{
+				links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							class="inline-flex min-h-11 items-center px-1.5 text-[0.9375rem] underline-offset-8 hover:underline"
+						>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+	<a href={business.phoneHref} class="btn min-h-11 px-5 text-base hover:bg-blush">
+		<span class="sm:hidden">Call us</span>
+		<span class="hidden sm:inline">{business.phone}</span>
+	</a>
+</header>
