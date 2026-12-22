@@ -12,6 +12,25 @@ export const business = {
 	phoneHref: `tel:+1${phone.replaceAll('-', '')}`,
 	email,
 	emailHref: `mailto:${email}`,
+	facebookHref: 'https://www.facebook.com/MarysAlterationsClemson/',
+	// `schemaDays`, `opens` and `closes` (24-hour) are what search engines read.
+	hours: [
+		{
+			days: 'Monday to Friday',
+			time: '10 am – 5 pm',
+			schemaDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+			opens: '10:00',
+			closes: '17:00',
+		},
+		{
+			days: 'Saturday',
+			time: '12 – 5 pm',
+			schemaDays: ['Saturday'],
+			opens: '12:00',
+			closes: '17:00',
+		},
+		{ days: 'Sunday', time: 'Closed' },
+	],
 	street,
 	city,
 	state,

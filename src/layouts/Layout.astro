@@ -28,6 +28,15 @@ const schema = {
 		postalCode: business.zip,
 		addressCountry: 'US',
 	},
+	sameAs: [business.facebookHref],
+	openingHoursSpecification: business.hours
+		.filter((row) => row.schemaDays)
+		.map((row) => ({
+			'@type': 'OpeningHoursSpecification',
+			dayOfWeek: row.schemaDays,
+			opens: row.opens,
+			closes: row.closes,
+		})),
 };
 ---
 

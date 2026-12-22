@@ -206,19 +206,48 @@ const tips = [
 	</section>
 
 	<section id="visit" class="bg-ink py-16 text-white lg:py-24">
-		<div class="wrap grid gap-10 md:grid-cols-2 md:gap-16">
+		<div class="wrap grid gap-12 md:grid-cols-2 md:gap-16">
 			<div>
-				<h2 class="title">Call before you come by</h2>
+				<h2 class="title">Call or come by</h2>
 				<p class="mt-4 max-w-[40ch] text-lg text-white/80">
-					Tell us what you have and when you need it, and we’ll set up a time.
+					Tell us what you have and when you need it.
 				</p>
 				<a
 					href={business.phoneHref}
 					class="mt-8 inline-block font-display text-5xl leading-none whitespace-nowrap text-petal underline-offset-8 hover:underline focus-visible:outline-white lg:text-6xl"
 					>{business.phone}</a
 				>
+				<ul class="mt-6 text-lg">
+					<li>
+						<a
+							href={business.emailHref}
+							class="inline-flex min-h-11 items-center break-all text-white/80 underline underline-offset-4 hover:text-white focus-visible:outline-white"
+							>{business.email}</a
+						>
+					</li>
+					<li>
+						<a
+							href={business.facebookHref}
+							class="inline-flex min-h-11 items-center text-white/80 underline underline-offset-4 hover:text-white focus-visible:outline-white"
+							>See more of our work on Facebook</a
+						>
+					</li>
+				</ul>
 			</div>
-			<div class="flex flex-col gap-8 text-lg">
+			<div class="flex flex-col gap-10 text-lg">
+				<div>
+					<h3 class="text-2xl">Hours</h3>
+					<dl class="mt-3 max-w-md divide-y divide-white/20 border-y border-white/20">
+						{
+							business.hours.map((row) => (
+								<div class="flex justify-between gap-4 py-3">
+									<dt>{row.days}</dt>
+									<dd class="text-white/80">{row.time}</dd>
+								</div>
+							))
+						}
+					</dl>
+				</div>
 				<div>
 					<h3 class="text-2xl">Find the shop</h3>
 					<address class="mt-2 text-white/80 not-italic">
@@ -228,14 +257,6 @@ const tips = [
 						href={business.directionsHref}
 						class="btn mt-5 border-white bg-white text-ink hover:bg-petal focus-visible:outline-white"
 						>Get directions</a
-					>
-				</div>
-				<div>
-					<h3 class="text-2xl">Email</h3>
-					<a
-						href={business.emailHref}
-						class="mt-1 inline-flex min-h-11 items-center break-all text-white/80 underline underline-offset-4 hover:text-white focus-visible:outline-white"
-						>{business.email}</a
 					>
 				</div>
 			</div>
