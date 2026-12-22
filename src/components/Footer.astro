@@ -1,0 +1,9 @@
+---
+import { business } from '../data/business';
+---
+
+<footer class="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-8 text-[0.9375rem] text-soft">
+	<p>© {new Date().getFullYear()} {business.name}</p>
+	<p>{business.street}, {business.city}, {business.state} {business.zip}</p>
+	<a href={business.facebookHref} class="underline underline-offset-4 hover:text-ink">Facebook</a>
+</footer>

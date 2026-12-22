@@ -1,1 +1,66 @@
 @import "tailwindcss";
+
+@theme {
+	--font-display: "Belleza", "Optima", "Candara", sans-serif;
+	--font-sans: "Figtree Variable", "Figtree", system-ui, sans-serif;
+
+	--color-ink: #20352e;
+	--color-soft: #51635c;
+	--color-blush: #fbecec;
+	--color-petal: #f3d3d6;
+	--color-rose: #a63f58;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 1.5rem;
+	}
+	body {
+		@apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display leading-[1.05] text-balance;
+	}
+	:focus-visible {
+		outline: 3px solid var(--color-rose);
+		outline-offset: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+}
+
+@utility wrap {
+	@apply mx-auto w-full max-w-[77.5rem] px-5 sm:px-8;
+}
+
+@utility title {
+	@apply text-4xl sm:text-5xl;
+}
+
+@utility btn {
+	@apply inline-flex min-h-12 items-center justify-center rounded-full border border-ink px-6 font-semibold transition-colors;
+}
+
+/* A running stitch along the top and bottom hem of a blush panel. */
+@utility hem {
+	position: relative;
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		border-top: 2px dashed color-mix(in srgb, var(--color-rose) 45%, transparent);
+	}
+	&::before {
+		top: 0.75rem;
+	}
+	&::after {
+		bottom: 0.75rem;
+	}
+}
